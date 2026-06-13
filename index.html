@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogiScan - Targeted Scanner</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+</head>
+<body>
+    <div class="container" id="home-screen">
+        <h2>Waybill Scanner</h2>
+        <div class="camera-wrapper">
+            <video id="camera-feed" autoplay playsinline></video>
+        </div>
+        <button id="capture-btn">Capture from Camera</button>
+        <p class="or-text">--- OR ---</p>
+        <label for="file-upload" class="upload-btn">Select from Storage / Gallery</label>
+        <input type="file" id="file-upload" accept="image/*" style="display: none;">
+        <p id="status-text">Ready to capture...</p>
+    </div>
+
+    <div class="container" id="crop-screen" style="display: none;">
+        <h2>Align & Select Number</h2>
+        
+        <div class="rotation-tools">
+            <button id="rotate-left" title="Rotate Left 90°">⟲ 90°</button>
+            <div class="slider-container">
+                <label for="tilt-slider">Fix Tilt</label>
+                <input type="range" id="tilt-slider" min="-45" max="45" value="0">
+            </div>
+            <button id="rotate-right" title="Rotate Right 90°">⟳ 90°</button>
+        </div>
+
+        <div class="crop-container">
+            <img id="image-to-crop" src="" alt="Crop Image">
+        </div>
+        
+        <div class="action-buttons">
+            <button id="cancel-crop-btn" style="background-color: #dc3545;">Cancel</button>
+            <button id="scan-cropped-btn" style="background-color: #28a745;">Crop & Scan</button>
+        </div>
+    </div>
+
+    <div id="process-modal" class="modal">
+        <div class="modal-content">
+            <h3>Scanning Tageted Area</h3>
+            <div class="preview-container">
+                <div class="preview-box">
+                    <h4>Processed Crop (Upscaled B&W)</h4>
+                    <canvas id="cropped-preview" style="max-width: 100%; border: 2px solid #00ff00;"></canvas>
+                </div>
+            </div>
+            <div class="debug-section">
+                <h4>Extracted Text</h4>
+                <textarea id="debug-text" readonly placeholder="Scanning..."></textarea>
+            </div>
+            <p id="modal-status">Processing...</p>
+            <button id="close-modal-btn" style="display: none;">Close & Return</button>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
